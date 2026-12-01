@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sushant Kumar Portfolio</title>
+<meta name="description" content="Sushant Kumar, Berlin. Energy transition, industrial operations and supply chain strategy. MBA (HWR Berlin), M.Sc. Geology (IIT Kharagpur).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sushant Kumar Portfolio">
+<meta property="og:description" content="Energy transition, industrial operations and supply chain strategy. Berlin.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23142238'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='14' font-weight='700' text-anchor='middle' fill='%23ffffff'%3ESK%3C/text%3E%3C/svg%3E">
+<style>
+/* Layout: one ruled column; section labels in a left rail on desktop, stacked on mobile. Single light theme by design. */
+:root {
+  --bg: #f6f7f5;
+  --surface: #ffffff;
+  --ink: #142238;
+  --body: #3d4a5e;
+  --muted: #5c687a;
+  --line: #dde1e0;
+  --accent: #0d6b5e;
+  --accent-strong: #0a554b;
+  --accent-tint: #e8f1ee;
+  --warn-bg: #fff1c2;
+  --warn-ink: #5c4300;
+  --font: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --wrap: 1120px;
+  --nav-h: 64px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px)); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--body); font: 400 16px/1.65 var(--font); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 20; }
+h1, h2, h3, h4 { color: var(--ink); margin: 0; text-wrap: balance; }
+p { margin: 0; }
+/* Long German compounds must wrap on narrow phones */
+:lang(de) :is(h1, h2, h3, h4, p, li, dd, th, td) { hyphens: auto; overflow-wrap: break-word; }
+@media (min-width: 761px) { :lang(de) :is(h1, h2, h3, h4) { hyphens: manual; } }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent-strong); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 12px; z-index: 30; background: var(--surface); padding: 8px 12px; }
+
+/* Header */
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 15; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar { height: var(--nav-h); display: flex; align-items: center; gap: 24px; }
+.brand { color: var(--ink); font-weight: 650; letter-spacing: -0.01em; text-decoration: none; margin-right: auto; white-space: nowrap; }
+nav ul { display: flex; gap: 28px; }
+nav a { color: var(--body); text-decoration: none; font-size: 14px; font-weight: 500; padding-block: 6px; border-bottom: 2px solid transparent; }
+nav a:hover { color: var(--ink); }
+nav a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--surface); }
+.lang button { border: 0; background: transparent; color: var(--muted); font: 600 12px/1 var(--font); letter-spacing: .04em; padding: 9px 11px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.menu-btn { display: none; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font: 600 13px/1 var(--font); padding: 9px 12px; cursor: pointer; }
+
+/* Hero */
+.hero { padding-block: clamp(56px, 9vw, 112px) clamp(40px, 6vw, 72px); }
+.location { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 14px 5px 11px; font-size: 13px; font-weight: 500; color: var(--ink); }
+.location svg { width: 14px; height: 14px; color: var(--accent); }
+h1 { font-size: clamp(2.1rem, 5.2vw, 3.6rem); line-height: 1.1; letter-spacing: -0.03em; font-weight: 650; max-width: 20ch; margin-top: 28px; }
+.sub { font-size: clamp(1.05rem, 1.6vw, 1.2rem); max-width: 62ch; margin-top: 24px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: 4px; font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid var(--ink); }
+.btn-primary { background: var(--ink); color: var(--surface); }
+.btn-primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--surface); }
+.btn-secondary { color: var(--ink); background: transparent; border-color: #b9c0c4; }
+.btn-secondary:hover { border-color: var(--ink); color: var(--ink); }
+
+/* KPI bar */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.kpi { background: var(--surface); padding: 26px 22px; min-width: 0; }
+.kpi .num { display: block; font-size: clamp(1.7rem, 2.8vw, 2.2rem); line-height: 1.15; font-weight: 650; letter-spacing: -0.025em; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kpi p { font-size: 14px; line-height: 1.5; margin-top: 10px; }
+
+/* Sections */
+section.block { padding-block: clamp(56px, 8vw, 96px) 0; }
+.rail { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; border-top: 1px solid var(--ink); padding-top: 28px; }
+.rail > header h2 { font-size: 1.25rem; letter-spacing: -0.015em; font-weight: 650; line-height: 1.3; }
+.rail > header p { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.rail > div { min-width: 0; }
+
+/* Case studies */
+.cases { display: grid; gap: 24px; }
+.case { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: clamp(20px, 3.5vw, 36px); }
+.case-meta { font-size: 13px; font-weight: 500; color: var(--muted); }
+.case h3 { font-size: clamp(1.25rem, 2.2vw, 1.5rem); letter-spacing: -0.02em; line-height: 1.3; margin-top: 6px; }
+.cai { margin: 24px 0 0; }
+.cai > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 20px; border-top: 1px solid var(--line); padding-block: 14px; }
+.cai > div:last-child { padding-bottom: 0; }
+.cai dt { font-size: 13px; font-weight: 650; color: var(--ink); padding-top: 2px; }
+.cai > div.impact dt { color: var(--accent); }
+.cai dd { margin: 0; max-width: 68ch; }
+.case .btn { margin-top: 24px; }
+
+/* Framework diagram */
+figure { margin: 28px 0 0; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); padding: clamp(14px, 2.5vw, 22px); }
+figure .fig-title { font-size: 13px; font-weight: 650; color: var(--ink); margin-bottom: 14px; }
+.fw { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; counter-reset: fw; }
+.fw li { counter-increment: fw; background: var(--surface); border: 1px solid #c9d0cf; border-radius: 4px; padding: 12px 14px; font-size: 13px; line-height: 1.45; }
+.fw li::before { content: counter(fw, decimal-leading-zero); display: block; font-size: 11px; font-weight: 650; color: var(--accent); font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+.fw strong { display: block; color: var(--ink); font-size: 14px; font-weight: 600; }
+.flow { display: block; margin: 8px auto; width: 12px; height: 22px; color: var(--accent); }
+.outcome { background: var(--ink); color: #dbe3ec; border-radius: 4px; padding: 14px 16px; text-align: center; font-size: 13px; }
+.outcome strong { display: block; color: #fff; font-size: 15px; font-weight: 600; }
+figcaption { font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+/* Highlights */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 24px; min-width: 0; }
+.panel h3 { font-size: 1.05rem; line-height: 1.4; }
+.panel .tag { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+.panel h3 + p { margin-top: 10px; font-size: 15px; }
+
+/* Experience */
+.timeline > li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; padding-block: 24px; border-top: 1px solid var(--line); }
+.timeline > li:first-child { border-top: 0; padding-top: 0; }
+.when { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 3px; }
+.timeline h4 { font-size: 1.02rem; line-height: 1.45; }
+.org { font-size: 14px; color: var(--muted); }
+.timeline ul { margin-top: 10px; }
+.timeline ul li { position: relative; padding-left: 16px; font-size: 15px; max-width: 68ch; }
+.timeline ul li + li { margin-top: 4px; }
+.timeline ul li::before { content: ""; position: absolute; left: 0; top: .78em; width: 6px; height: 1px; background: var(--accent); }
+.group-title { font-size: 14px; font-weight: 650; color: var(--ink); border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 24px; }
+.timeline + .group-title { margin-top: 40px; }
+
+/* Skills */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chips li { border: 1px solid var(--line); border-radius: 4px; padding: 5px 11px; font-size: 14px; color: var(--ink); background: var(--bg); }
+.langs { margin-top: 8px; }
+.langs li { display: flex; justify-content: space-between; gap: 16px; padding-block: 11px; border-top: 1px solid var(--line); font-size: 15px; }
+.langs li:first-child { border-top: 0; }
+.langs span:first-child { color: var(--ink); font-weight: 600; }
+
+/* Contact + footer */
+.contact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.contact > div { background: var(--surface); padding: 22px; min-width: 0; }
+.contact .label { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.contact a { font-weight: 600; overflow-wrap: anywhere; }
+.copy { display: block; margin-top: 14px; border: 1px solid var(--line); background: transparent; color: var(--body); border-radius: 4px; font: 500 12px/1 var(--font); padding: 8px 10px; cursor: pointer; }
+.copy:hover { border-color: var(--ink); color: var(--ink); }
+footer { margin-top: clamp(56px, 8vw, 96px); border-top: 1px solid var(--line); }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-block: 24px 32px; font-size: 13px; color: var(--muted); }
+.foot nav ul { gap: 20px; }
+.foot nav a { font-size: 13px; color: var(--muted); }
+
+/* Legal dialogs */
+dialog { width: min(680px, calc(100% - 32px)); max-height: min(80vh, 760px); border: 1px solid var(--line); border-radius: 8px; padding: 0; background: var(--surface); color: var(--body); }
+dialog::backdrop { background: rgba(20, 34, 56, .55); }
+.dlg-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--surface); border-bottom: 1px solid var(--line); padding: 16px 24px; }
+.dlg-head h2 { font-size: 1.15rem; }
+.dlg-body { padding: 8px 24px 28px; font-size: 14px; }
+.dlg-body h3 { font-size: 14px; margin-top: 20px; margin-bottom: 4px; }
+.dlg-body p + p { margin-top: 8px; }
+/* Case brief dialogs */
+button.btn { font-family: inherit; line-height: inherit; cursor: pointer; }
+dialog.brief { width: min(820px, calc(100% - 32px)); }
+.dlg-body .lead { font-size: 15px; margin-top: 14px; }
+.matrix { display: grid; grid-template-columns: auto repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.matrix .ax { font-size: 12px; font-weight: 650; color: var(--muted); text-align: center; }
+.matrix .ay { writing-mode: vertical-rl; transform: rotate(180deg); align-self: center; justify-self: center; }
+.matrix .cell { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 14px; min-width: 0; }
+.matrix .cell strong { display: block; color: var(--ink); font-size: 15px; }
+.matrix .cell p { font-size: 13px; line-height: 1.5; margin-top: 4px; }
+.reco { background: var(--accent-tint); border: 1px solid #c5dbd4; border-radius: 4px; padding: 16px 18px; margin-top: 20px; }
+.dlg-body .reco h3 { margin-top: 0; }
+.tbl { overflow-x: auto; margin-top: 12px; border: 1px solid var(--line); border-radius: 4px; }
+.tbl table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 13px; line-height: 1.5; }
+.tbl th, .tbl td { text-align: left; vertical-align: top; padding: 10px 12px; }
+.tbl thead th { background: var(--bg); color: var(--muted); font-size: 12px; }
+.tbl tbody tr { border-top: 1px solid var(--line); }
+.tbl tbody th { color: var(--ink); font-weight: 650; width: 22%; }
+.src { font-size: 12px; color: var(--muted); margin-top: 10px; }
+.todo { background: var(--warn-bg); color: var(--warn-ink); padding: 1px 5px; border-radius: 3px; font-weight: 600; }
+
+/* Responsive */
+@media (max-width: 940px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rail { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+@media (max-width: 760px) {
+  .menu-btn { display: inline-block; }
+  .bar { gap: 10px; }
+  .bar nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(20, 34, 56, .08); }
+  .bar nav.open { display: block; }
+  .bar nav ul { flex-direction: column; gap: 0; padding: 4px max(20px, env(safe-area-inset-right, 0px)) 10px max(20px, env(safe-area-inset-left, 0px)); }
+  .bar nav a { display: block; font-size: 16px; padding-block: 12px; }
+  .bar nav a[aria-current="true"] { border-bottom-color: transparent; color: var(--accent); }
+  .no-js .menu-btn { display: none; }
+  .two, .contact { grid-template-columns: minmax(0, 1fr); }
+  .fw { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cai > div, .timeline > li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+@media (max-width: 440px) {
+  .kpis, .fw { grid-template-columns: minmax(0, 1fr); }
+  .cta .btn { width: 100%; justify-content: center; }
+  .brand { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  header.top, .cta, .menu-btn, .copy { display: none !important; }
+  body { background: #fff; }
+  .case, .panel, .timeline > li { break-inside: avoid; }
+}
+</style>
+</head>
+<body class="no-js">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#about">Sushant Kumar</a>
+    <nav id="mainnav" aria-label="Main">
+      <ul>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+        <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / Sprache">
+      <button type="button" data-lang="en" aria-pressed="true" lang="en" title="English">EN</button>
+      <button type="button" data-lang="de" aria-pressed="false" lang="de" title="Deutsch">DE</button>
+    </div>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mainnav" data-i18n="menu">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <div id="about">
+    <div class="wrap hero">
+      <p class="location">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+        <span data-i18n="hero.loc">Berlin, Germany</span>
+      </p>
+      <h1 data-i18n="hero.h1">Bridging Heavy Industrial Operations &amp; the European Energy Transition.</h1>
+      <p class="sub" data-i18n="hero.sub">MBA (Berlin Professional School – HWR, GPA 1.6) &amp; M.Sc. Geology (IIT Kharagpur) with 6+ years of operations, risk, and ESG leadership at Coal India Limited.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#projects" data-i18n="hero.cta1">View Selected Projects</a>
+        <a class="btn btn-secondary" href="#contact" data-i18n="hero.cta2">Contact / LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <ul class="kpis" aria-label="Key results" data-i18n-aria="kpi.aria">
+        <li class="kpi"><span class="num" data-i18n="kpi1.n">~1.6 GW</span><p data-i18n="kpi1.t">Offshore wind assets analyzed (Iberdrola Deutschland project)</p></li>
+        <li class="kpi"><span class="num" data-i18n="kpi2.n">+20%</span><p data-i18n="kpi2.t">Utilization across 50 heavy production machines (+3 years equipment life)</p></li>
+        <li class="kpi"><span class="num" data-i18n="kpi3.n">~€324k/yr</span><p data-i18n="kpi3.t">Fuel &amp; labor savings via ESG and fleet efficiency (19% AQI reduction)</p></li>
+        <li class="kpi"><span class="num" data-i18n="kpi4.n">20M tonnes</span><p data-i18n="kpi4.t">Extractable reserves added (+5 years mine life)</p></li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="block" id="projects" aria-labelledby="h-projects">
+    <div class="wrap">
+      <div class="rail">
+        <header>
+          <h2 id="h-projects" data-i18n="proj.h">Selected projects</h2>
+          <p data-i18n="proj.p">Four case studies, each set out as context, approach and impact.</p>
+        </header>
+        <div class="cases">
+
+          <article class="case">
+            <p class="case-meta" data-i18n="c1.meta">Live MVP · Startup Incubator Berlin, HWR</p>
+            <h3 data-i18n="c1.h">German Agri-PV Platform</h3>
+            <dl class="cai">
+              <div><dt data-i18n="l.context">Context</dt><dd data-i18n="c1.c">Scoped an MVP for the German Agri-PV market by benchmarking competitors and sizing TAM/SAM/SOM.</dd></div>
+              <div><dt data-i18n="l.approach">Approach</dt><dd data-i18n="c1.a">Built a live web application using AI-assisted development tools.</dd></div>
+              <div class="impact"><dt data-i18n="l.impact">Impact</dt><dd data-i18n="c1.i">Provides farmers with a site-level view of solar potential, regulatory requirements, grid connection, and project financials.</dd></div>
+            </dl>
+            <a class="btn btn-primary" href="https://interraai.lovable.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="c1.btn">Open the live MVP (Interra)</span> <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="case">
+            <p class="case-meta" data-i18n="c2.meta">Student Project Consultant · Iberdrola Deutschland</p>
+            <h3 data-i18n="c2.h">Offshore-Wind Asset Strategy</h3>
+            <dl class="cai">
+              <div><dt data-i18n="l.context">Context</dt><dd data-i18n="c2.c">Securing jack-up vessels for major component exchanges (MCE) across four offshore wind farms (~1.6 GW).</dd></div>
+              <div><dt data-i18n="l.approach">Approach</dt><dd data-i18n="c2.a">Built a 6-block decision framework comparing five contracting models on cost, availability risk, and organizational capability, stress-tested across four market scenarios.</dd></div>
+              <div class="impact"><dt data-i18n="l.impact">Impact</dt><dd data-i18n="c2.i">Recommended a phased contracting strategy, refined across four client sponsor sessions.</dd></div>
+            </dl>
+            <figure>
+              <p class="fig-title" data-i18n="fw.title">6-block decision framework</p>
+              <ol class="fw">
+                <li><strong data-i18n="fw1.h">Wind Farm</strong><span data-i18n="fw1.t">4 EU assets (~1.6 GW), 5–15 MW turbines</span></li>
+                <li><strong data-i18n="fw2.h">Failure</strong><span data-i18n="fw2.t">Bathtub curve, ~4 MCEs/yr at Wikinger</span></li>
+                <li><strong data-i18n="fw3.h">Climate</strong><span data-i18n="fw3.t">Apr–Sep Baltic weather window</span></li>
+                <li><strong data-i18n="fw4.h">Port</strong><span data-i18n="fw4.t">Mukran &amp; Saint-Quay-Portrieux constraints</span></li>
+                <li><strong data-i18n="fw5.h">Vessel</strong><span data-i18n="fw5.t">20 EU JUVs mapped by lift &amp; turbine class</span></li>
+                <li><strong data-i18n="fw6.h">Chartering</strong><span data-i18n="fw6.t">5 models (OEM, Spot, Seasonal, Priority, Alliance)</span></li>
+              </ol>
+              <svg class="flow" viewBox="0 0 12 22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 0v20M1.5 15.5 6 20l4.5-4.5"/></svg>
+              <div class="outcome"><strong data-i18n="fw.out">Recommendation: phased contracting</strong><span data-i18n="fw.outt">Refined across 4 client sponsor sessions</span></div>
+              <figcaption data-i18n="fw.cap">Simplified schematic. MCE: major component exchange. JUV: jack-up vessel.</figcaption>
+            </figure>
+            <button type="button" class="btn btn-secondary" data-dialog="brief-wind" aria-haspopup="dialog" data-i18n="brief.btn">Read Case Brief</button>
+          </article>
+
+          <article class="case">
+            <p class="case-meta" data-i18n="c3.meta">MBA Thesis · HWR Berlin</p>
+            <h3 data-i18n="c3.h">European EV Critical-Mineral Supply Risks</h3>
+            <dl class="cai">
+              <div><dt data-i18n="l.context">Context</dt><dd data-i18n="c3.c">Multiple-case study of 6 global OEMs (Volkswagen, BMW, Stellantis, Renault, Tesla, Toyota) tracking 18 supply-chain initiatives (2020–2026) under the EU Critical Raw Materials Act (CRMA).</dd></div>
+              <div><dt data-i18n="l.approach">Approach</dt><dd data-i18n="c3.a">Assessed 5 strategy types across implementation maturity, upstream independence, and documented CRMA links using public corporate and regulatory filings.</dd></div>
+              <div class="impact"><dt data-i18n="l.impact">Impact</dt><dd data-i18n="c3.i">Found that all 18 initiatives began before the CRMA entered into force (May 2024) and only 2 had explicit supplier-level CRMA links, showing adaptation was driven primarily by commercial supply risk rather than regulation.</dd></div>
+            </dl>
+            <button type="button" class="btn btn-secondary" data-dialog="brief-thesis" aria-haspopup="dialog" data-i18n="brief.btn">Read Case Brief</button>
+          </article>
+
+          <article class="case">
+            <p class="case-meta" data-i18n="c4.meta">Coal India Limited · Bokaro, India · 2018–2025</p>
+            <h3 data-i18n="c4.h">Industrial Operations, Safety &amp; ESG Transformation</h3>
+            <dl class="cai">
+              <div><dt data-i18n="l.context">Context</dt><dd data-i18n="c4.c">Led operations, risk, safety, and sustainability initiatives across four mining operations (~3,000 workers).</dd></div>
+              <div><dt data-i18n="l.approach">Approach</dt><dd data-i18n="c4.a">Built a centralized safety management system, a statutory compliance reporting system, and a cost-benefit extraction model.</dd></div>
+              <div class="impact"><dt data-i18n="l.impact">Impact</dt><dd data-i18n="c4.i">Cut accidents by 15%, resolved ~80 compliance gaps in 6 months, cut exploration lead times by 4 weeks (+27% utilization), and shortened procurement delivery times by 4 weeks (~€400k/yr spend).</dd></div>
+            </dl>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-high">
+    <div class="wrap">
+      <div class="rail">
+        <header><h2 id="h-high" data-i18n="high.h">Additional highlights</h2></header>
+        <div class="two">
+          <article class="panel">
+            <p class="tag" data-i18n="h1.tag">3rd place</p>
+            <h3>Tesla Gigathon</h3>
+            <p data-i18n="h1.t">Solved a real-world supply chain optimization case.</p>
+          </article>
+          <article class="panel">
+            <p class="tag" data-i18n="h2.tag">DEI strategy · Berlin</p>
+            <h3>Universal Music Group</h3>
+            <p data-i18n="h2.t">Analyzed the financial and organizational impact of DEI initiatives and delivered strategic talent recommendations.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="experience" aria-labelledby="h-exp">
+    <div class="wrap">
+      <div class="rail">
+        <header><h2 id="h-exp" data-i18n="exp.h">Experience &amp; education</h2></header>
+        <div>
+          <h3 class="group-title" data-i18n="exp.work">Professional experience</h3>
+          <ol class="timeline">
+            <li>
+              <p class="when">11/2025 – 06/2026</p>
+              <div>
+                <h4 data-i18n="e1.h">Student Project Consultant</h4>
+                <p class="org" data-i18n="e1.o">HWR Berlin · Client projects for Iberdrola Deutschland and Universal Music Group</p>
+              </div>
+            </li>
+            <li>
+              <p class="when">12/2022 – 07/2025</p>
+              <div>
+                <h4 data-i18n="e2.h">Deputy Manager, Operations</h4>
+                <p class="org" data-i18n="e.cil">Coal India Limited · Bokaro, India</p>
+                <ul>
+                  <li data-i18n="e2.b1">Redesigned planning across four exploration projects.</li>
+                  <li data-i18n="e2.b2">Led a cross-functional initiative across operations, engineering, and planning to raise heavy machine utilization.</li>
+                  <li data-i18n="e2.b3">Built a cost-benefit model linking the mine plan to profit and equipment life; senior management adopted the revised extraction sequence.</li>
+                  <li data-i18n="e2.b4">Led a team of four evaluating a new geological reserve area.</li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <p class="when">12/2018 – 12/2022</p>
+              <div>
+                <h4 data-i18n="e3.h">Assistant Manager, Risk, Safety &amp; Sustainability</h4>
+                <p class="org" data-i18n="e.cil">Coal India Limited · Bokaro, India</p>
+                <ul>
+                  <li data-i18n="e3.b1">Led a team of three using data analysis on lightning hazards: heavy-vehicle accidents down 20%, downtime down 7%.</li>
+                  <li data-i18n="e3.b2">Led 8 senior officials in annual safety audits and ran 24 emergency drills: response time improved by 20%, response rate by 38%.</li>
+                  <li data-i18n="e3.b3">Reduced AQI by 19% and improved fleet efficiency by 23%.</li>
+                  <li data-i18n="e3.b4">Facilitated quarterly meetings with unions and government agencies.</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+
+          <h3 class="group-title" data-i18n="exp.edu">Education</h3>
+          <ol class="timeline">
+            <li>
+              <p class="when">09/2025 – 11/2026</p>
+              <div>
+                <h4>MBA</h4>
+                <p class="org" data-i18n="ed1.o">Berlin Professional School – HWR · GPA 1.6</p>
+              </div>
+            </li>
+            <li>
+              <p class="when">07/2016 – 07/2018</p>
+              <div>
+                <h4 data-i18n="ed2.h">M.Sc. Geology</h4>
+                <p class="org" data-i18n="ed2.o">Indian Institute of Technology Kharagpur · GPA 8.2/10 · All India Rank 32 in the IIT JAM entrance exam</p>
+              </div>
+            </li>
+            <li>
+              <p class="when">07/2013 – 07/2016</p>
+              <div>
+                <h4 data-i18n="ed3.h">Bachelor’s in Geology</h4>
+                <p class="org" data-i18n="ed3.o">University of Delhi · GPA 77.2/100</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills" aria-labelledby="h-skills">
+    <div class="wrap">
+      <div class="rail">
+        <header><h2 id="h-skills" data-i18n="sk.h">Toolkit &amp; languages</h2></header>
+        <div class="two">
+          <div class="panel">
+            <h3 data-i18n="sk.tools">Tools</h3>
+            <ul class="chips">
+              <li data-i18n="sk.excel">MS Excel (Advanced)</li>
+              <li>Power BI</li>
+              <li>SAP</li>
+              <li>GIS/QGIS</li>
+              <li>PowerPoint</li>
+              <li data-i18n="sk.ai">AI tools (Claude, ChatGPT Codex, Lovable)</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3 data-i18n="sk.langs">Languages</h3>
+            <ul class="langs">
+              <li><span data-i18n="lg.en">English</span><span data-i18n="lg.en.l">C1, IELTS-certified</span></li>
+              <li><span data-i18n="lg.de">German</span><span>B2</span></li>
+              <li><span>Hindi</span><span data-i18n="lg.hi.l">Native</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact" aria-labelledby="h-contact">
+    <div class="wrap">
+      <div class="rail">
+        <header>
+          <h2 id="h-contact" data-i18n="ct.h">Contact</h2>
+          <p data-i18n="ct.p">Based in Berlin, Germany.</p>
+        </header>
+        <div class="contact">
+          <div>
+            <p class="label" data-i18n="ct.email">Email</p>
+            <a href="mailto:sushant1857@gmail.com">sushant1857@gmail.com</a>
+            <button type="button" class="copy" data-copy="sushant1857@gmail.com" data-i18n="ct.copy">Copy</button>
+          </div>
+          <div>
+            <p class="label" data-i18n="ct.phone">Phone</p>
+            <a href="tel:+491727330795">+49 172 7330795</a>
+            <button type="button" class="copy" data-copy="+491727330795" data-i18n="ct.copy">Copy</button>
+          </div>
+          <div>
+            <p class="label">LinkedIn</p>
+            <a href="https://www.linkedin.com/in/sushant-kumar-22942b118/" target="_blank" rel="noopener noreferrer"><span data-i18n="ct.li">View profile</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>© 2026 Sushant Kumar · Berlin</p>
+    <nav aria-label="Legal">
+      <ul>
+        <li><a href="#impressum" data-dialog="impressum">Impressum</a></li>
+        <li><a href="#datenschutz" data-dialog="datenschutz">Datenschutz</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="brief-wind" class="brief" aria-labelledby="brief-wind-title">
+  <div class="dlg-head">
+    <h2 id="brief-wind-title" data-i18n="b2.h">Offshore-Wind Asset Strategy: case brief</h2>
+    <form method="dialog"><button class="copy" style="margin:0" data-i18n="close">Close</button></form>
+  </div>
+  <div class="dlg-body">
+    <p class="lead" data-i18n="b2.lead">How should an operator secure jack-up vessels once turbine warranties end, when neither wind deployment nor vessel supply can be predicted?</p>
+    <h3 data-i18n="b2.mx">Scenario matrix</h3>
+    <div class="matrix">
+      <span class="ax ay" data-i18n="b2.yh">High JUV supply growth</span>
+      <div class="cell"><strong>Easy Charter</strong><p data-i18n="b2.s1">Use spot contracts: oversupply keeps vessels available and prices competitive.</p></div>
+      <div class="cell"><strong>Bright Future</strong><p data-i18n="b2.s2">Favor seasonal and priority contracts, with spot and OEM service as secondary options.</p></div>
+      <span class="ax ay" data-i18n="b2.yl">Low JUV supply growth</span>
+      <div class="cell"><strong>Stalled Market</strong><p data-i18n="b2.s3">Favor spot, with seasonal contracts as a partial hedge.</p></div>
+      <div class="cell"><strong>Vessel Squeeze</strong><p data-i18n="b2.s4">Lock in access through alliance, seasonal, or priority contracts and avoid spot exposure.</p></div>
+      <span></span>
+      <span class="ax" data-i18n="b2.xl">Slow wind deployment</span>
+      <span class="ax" data-i18n="b2.xh">Fast wind deployment</span>
+    </div>
+    <div class="reco"><h3 data-i18n="b2.rh">Phased recommendation</h3><p data-i18n="b2.r">No single contract wins across all scenarios. Use Wikinger (2026–2030) to build in-house contracting and data capabilities before committing to alliances or vessel ownership.</p></div>
+    <p class="src" data-i18n="b2.src">Student consulting project, HWR Berlin, conducted as a team. Scenario names are qualitative labels, not forecasts.</p>
+  </div>
+</dialog>
+
+<dialog id="brief-thesis" class="brief" aria-labelledby="brief-thesis-title">
+  <div class="dlg-head">
+    <h2 id="brief-thesis-title" data-i18n="b3.h">EU CRMA &amp; EV supply chains: thesis brief</h2>
+    <form method="dialog"><button class="copy" style="margin:0" data-i18n="close">Close</button></form>
+  </div>
+  <div class="dlg-body">
+    <p class="lead" data-i18n="b3.lead">How six OEMs are adapting critical-mineral supply chains, and which responses are backed by implementation evidence.</p>
+    <h3 data-i18n="b3.th">Synthesis of five strategy types</h3>
+    <div class="tbl" tabindex="0" role="region" aria-labelledby="brief-thesis-title"><table>
+      <thead><tr><th scope="col" data-i18n="b3.h1">Strategy</th><th scope="col" data-i18n="b3.h2">Maturity</th><th scope="col" data-i18n="b3.h3">Evidence strength</th><th scope="col" data-i18n="b3.h4">Key examples</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" data-i18n="b3.1s">Technological Substitution</th><td data-i18n="b3.1m">Implemented (BMW, Tesla); announced (Toyota)</td><td data-i18n="b3.1e">Strong</td><td data-i18n="b3.1x">BMW rare-earth-free motor, Tesla LFP, Toyota bipolar LFP</td></tr>
+        <tr><th scope="row" data-i18n="b3.2s">Localized Cell Production</th><td data-i18n="b3.2m">Implemented (AESC, PowerCo); cancelled (Northvolt)</td><td data-i18n="b3.2e">Moderate at cell stage; weak upstream</td><td data-i18n="b3.2x">Renault AESC, VW PowerCo, BMW–Northvolt cancellation</td></tr>
+        <tr><th scope="row" data-i18n="b3.3s">Internal Processing</th><td data-i18n="b3.3m">Ramp-up (Tesla); affiliate-level partnership only (Toyota)</td><td data-i18n="b3.3e">Moderate (Tesla); weak (Toyota)</td><td data-i18n="b3.3x">Tesla Texas refinery, Toyota Tsusho</td></tr>
+        <tr><th scope="row" data-i18n="b3.4s">Upstream Offtake &amp; Equity</th><td data-i18n="b3.4m">Mostly committed; several delayed</td><td data-i18n="b3.4e">Weak: no deliveries shown</td><td data-i18n="b3.4x">VW/Stellantis–Vulcan delays, Renault–Managem, Tesla–Piedmont</td></tr>
+        <tr><th scope="row" data-i18n="b3.5s">Circularity</th><td data-i18n="b3.5m">Pilot or collection stage; one cancelled</td><td data-i18n="b3.5e">Weak: no recurring recovered supply shown</td><td data-i18n="b3.5x">VW Salzgitter pilot, Toyota–Redwood, Stellantis–Orano cancellation</td></tr>
+      </tbody>
+    </table></div>
+    <div class="reco"><h3 data-i18n="b3.kh">Core takeaway</h3><p data-i18n="b3.k">Implemented design changes and operating local cell supply provided the strongest evidence of near-term resilience, limited to the specific input or stage they change. Upstream offtakes and recycling remained delayed or unproven at scale.</p></div>
+    <p class="src" data-i18n="b3.src">Based on public documents, January 2020 to August 2026. Expected contribution only: no initiative was observed during a disruption.</p>
+  </div>
+</dialog>
+
+<!-- TODO before publishing: replace every .todo placeholder (here and in the German strings in the script). -->
+<dialog id="impressum" aria-labelledby="imp-title">
+  <div class="dlg-head">
+    <h2 id="imp-title">Impressum</h2>
+    <form method="dialog"><button class="copy" style="margin:0" data-i18n="close">Close</button></form>
+  </div>
+  <div class="dlg-body" data-i18n="imp.body">
+    <h3>Information pursuant to § 5 DDG (German Digital Services Act)</h3>
+    <p>Sushant Kumar<br><span class="todo">[Street and house number]</span><br><span class="todo">[Postcode]</span> Berlin<br>Germany</p>
+    <h3>Contact</h3>
+    <p>Phone: +49 172 7330795<br>Email: sushant1857@gmail.com</p>
+    <h3>Responsible for content pursuant to § 18 (2) MStV</h3>
+    <p>Sushant Kumar, address as above.</p>
+  </div>
+</dialog>
+
+<dialog id="datenschutz" aria-labelledby="ds-title">
+  <div class="dlg-head">
+    <h2 id="ds-title">Datenschutz</h2>
+    <form method="dialog"><button class="copy" style="margin:0" data-i18n="close">Close</button></form>
+  </div>
+  <div class="dlg-body" data-i18n="ds.body">
+    <h3>1. Controller</h3>
+    <p>Sushant Kumar, <span class="todo">[Street and house number, postcode]</span> Berlin, Germany. Email: sushant1857@gmail.com</p>
+    <h3>2. Hosting and server log files</h3>
+    <p>This website is hosted by <span class="todo">[hosting provider, address]</span>. When you visit it, the provider processes technically necessary data such as IP address, date and time, requested file, browser type and operating system. The legal basis is Art. 6 (1) (f) GDPR (secure and reliable operation). Retention period and any transfer outside the EU/EEA: <span class="todo">[add from the provider’s data processing terms]</span>.</p>
+    <h3>3. Cookies, analytics and local storage</h3>
+    <p>This website sets no cookies, uses no analytics or tracking, and loads no external fonts or scripts. If you switch the language, your choice is saved in your browser’s local storage (§ 25 (2) no. 2 TDDDG). It is not sent to us, and you can delete it in your browser settings.</p>
+    <h3>4. Contact by email or phone</h3>
+    <p>If you get in touch, your details are processed only to answer your enquiry (Art. 6 (1) (b) or (f) GDPR) and deleted once they are no longer needed, unless a legal retention duty applies.</p>
+    <h3>5. External links</h3>
+    <p>Links to LinkedIn and the Agri-PV application lead to other websites with their own privacy policies. No data is sent to them until you follow the link.</p>
+    <h3>6. Your rights</h3>
+    <p>You have the right to access, rectification, erasure, restriction of processing, data portability and objection (Art. 15–21 GDPR). You may also lodge a complaint with a supervisory authority, for example the Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59–61, 10555 Berlin.</p>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+  document.body.classList.remove("no-js");
+
+  // German strings. English is read from the HTML above.
+  var DE = {
+    "skip": "Zum Inhalt springen",
+    "menu": "Menü",
+    "close": "Schließen",
+    "nav.about": "Profil",
+    "nav.projects": "Projekte",
+    "nav.experience": "Erfahrung",
+    "nav.skills": "Kenntnisse",
+    "nav.contact": "Kontakt",
+    "hero.loc": "Berlin, Deutschland",
+    "hero.h1": "Von der Schwerindustrie in die europäische Energiewende.",
+    "hero.sub": "MBA (Berlin Professional School – HWR, Note 1,6) und M.Sc. Geologie (IIT Kharagpur) mit über 6 Jahren Führungserfahrung in Betrieb, Risikomanagement und ESG bei Coal India Limited.",
+    "hero.cta1": "Ausgewählte Projekte ansehen",
+    "hero.cta2": "Kontakt / LinkedIn",
+    "kpi.aria": "Zentrale Ergebnisse",
+    "kpi1.n": "~1,6 GW",
+    "kpi1.t": "Offshore-Windanlagen analysiert (Projekt mit Iberdrola Deutschland)",
+    "kpi2.n": "+20 %",
+    "kpi2.t": "Auslastung bei 50 schweren Produktionsmaschinen (+3 Jahre Lebensdauer)",
+    "kpi3.n": "~324 T€/Jahr",
+    "kpi3.t": "Einsparung bei Kraftstoff und Personal durch ESG-Maßnahmen und Flotteneffizienz (AQI um 19 % gesenkt)",
+    "kpi4.n": "20 Mio. t",
+    "kpi4.t": "Zusätzliche gewinnbare Reserven (+5 Jahre Minenlaufzeit)",
+    "proj.h": "Ausgewählte Projekte",
+    "proj.p": "Vier Fallstudien, gegliedert nach Ausgangslage, Vorgehen und Ergebnis.",
+    "l.context": "Ausgangslage",
+    "l.approach": "Vorgehen",
+    "l.impact": "Ergebnis",
+    "c1.meta": "Live-MVP · Startup Incubator Berlin, HWR",
+    "c1.h": "Agri-PV-Plattform für Deutschland",
+    "c1.c": "Konzeption eines MVP für den deutschen Agri-PV-Markt auf Basis eines Wettbewerbsvergleichs und einer Marktgrößenschätzung (TAM/SAM/SOM).",
+    "c1.a": "Entwicklung einer live nutzbaren Webanwendung mit KI-gestützten Entwicklungswerkzeugen.",
+    "c1.i": "Landwirte erhalten eine standortbezogene Übersicht zu Solarpotenzial, regulatorischen Anforderungen, Netzanschluss und Projektwirtschaftlichkeit.",
+    "c1.btn": "Live-MVP öffnen (Interra)",
+    "c2.meta": "Studentischer Projektberater · Iberdrola Deutschland",
+    "c2.h": "Asset-Strategie Offshore-Wind",
+    "c2.c": "Sicherung von Errichterschiffen (Jack-up) für den Austausch von Großkomponenten (MCE) in vier Offshore-Windparks (~1,6 GW).",
+    "c2.a": "Entwicklung eines Entscheidungsrahmens aus 6 Bausteinen, der fünf Vertragsmodelle nach Kosten, Verfügbarkeitsrisiko und organisatorischer Fähigkeit vergleicht, geprüft in vier Marktszenarien.",
+    "c2.i": "Empfehlung einer stufenweisen Vertragsstrategie, geschärft in vier Terminen mit den Sponsoren auf Kundenseite.",
+    "fw.title": "Entscheidungsrahmen mit 6 Bausteinen",
+    "fw1.h": "Windpark",
+    "fw1.t": "4 EU-Anlagen (~1,6 GW), Turbinen mit 5–15 MW",
+    "fw2.h": "Ausfall",
+    "fw2.t": "Badewannenkurve, ~4 MCE/Jahr bei Wikinger",
+    "fw3.h": "Klima",
+    "fw4.h": "Hafen",
+    "fw5.h": "Schiff",
+    "fw6.h": "Charter",
+    "fw6.t": "5 Modelle (OEM, Spot, Saison, Priorität, Allianz)",
+    "fw.out": "Empfehlung: stufenweise Vertragsstrategie",
+    "fw.outt": "Geschärft in 4 Sponsorenterminen",
+    "fw.cap": "Vereinfachte Darstellung. MCE: Austausch von Großkomponenten. JUV: Jack-up-Schiff.",
+    "c3.meta": "MBA-Masterarbeit · HWR Berlin",
+    "c3.h": "Versorgungsrisiken bei kritischen Rohstoffen für europäische E-Fahrzeuge",
+    "c3.c": "Multiple-Case-Study zu 6 globalen OEMs (Volkswagen, BMW, Stellantis, Renault, Tesla, Toyota) mit 18 Lieferketteninitiativen (2020–2026) im Kontext des EU Critical Raw Materials Act (CRMA).",
+    "c3.a": "Bewertung von 5 Strategietypen nach Umsetzungsreife, Unabhängigkeit in der vorgelagerten Lieferkette und dokumentiertem CRMA-Bezug anhand öffentlicher Unternehmens- und Regulierungsdokumente.",
+    "c3.i": "Alle 18 Initiativen begannen vor Inkrafttreten des CRMA (Mai 2024), nur 2 weisen einen expliziten CRMA-Bezug auf Lieferantenebene auf. Die Anpassung wurde somit vor allem durch kommerzielle Versorgungsrisiken und weniger durch Regulierung getrieben.",
+    "c4.meta": "Coal India Limited · Bokaro, Indien · 2018–2025",
+    "c4.h": "Transformation von Industriebetrieb, Arbeitssicherheit und ESG",
+    "c4.c": "Leitung von Initiativen zu Betrieb, Risiko, Sicherheit und Nachhaltigkeit an vier Bergbaustandorten (~3.000 Beschäftigte).",
+    "c4.a": "Aufbau eines zentralen Sicherheitsmanagementsystems, eines Systems für die gesetzliche Compliance-Berichterstattung und eines Kosten-Nutzen-Modells für den Abbau.",
+    "c4.i": "Unfälle um 15 % gesenkt, ~80 Compliance-Lücken in 6 Monaten geschlossen, Vorlaufzeiten in der Exploration um 4 Wochen verkürzt (+27 % Auslastung) und Lieferzeiten in der Beschaffung um 4 Wochen reduziert (Volumen ~400 T€/Jahr).",
+    "fw3.t": "Wetterfenster Ostsee April–September",
+    "fw4.t": "Restriktionen in Mukran und Saint-Quay-Portrieux",
+    "fw5.t": "20 Jack-up-Schiffe (JUV) in der EU nach Hublast und Turbinenklasse",
+    "brief.btn": "Fallbeschreibung lesen",
+    "b2.h": "Asset-Strategie Offshore-Wind: Fallbeschreibung",
+    "b2.lead": "Wie sichert ein Betreiber den Zugang zu Jack-up-Schiffen nach Ablauf der Turbinengarantie, wenn weder der Windausbau noch das Schiffsangebot vorhersehbar ist?",
+    "b2.mx": "Szenariomatrix",
+    "b2.xl": "Langsamer Windausbau",
+    "b2.xh": "Schneller Windausbau",
+    "b2.yh": "JUV-Angebot wächst stark",
+    "b2.yl": "JUV-Angebot wächst schwach",
+    "b2.s1": "Spotverträge nutzen: Das Überangebot hält Schiffe verfügbar und Preise wettbewerbsfähig.",
+    "b2.s2": "Saison- und Prioritätsverträge bevorzugen, Spot und OEM-Service als nachrangige Optionen.",
+    "b2.s3": "Spot bevorzugen, Saisonverträge als teilweise Absicherung.",
+    "b2.s4": "Zugang über Allianz-, Saison- oder Prioritätsverträge sichern und Spotrisiken vermeiden.",
+    "b2.rh": "Stufenweise Empfehlung",
+    "b2.r": "Kein einzelner Vertragstyp ist in allen Szenarien überlegen. Wikinger (2026–2030) sollte genutzt werden, um interne Vertrags- und Datenkompetenz aufzubauen, bevor Allianzen oder eigene Schiffe verbindlich geplant werden.",
+    "b2.src": "Studentisches Beratungsprojekt der HWR Berlin, im Team durchgeführt. Die Szenarien sind qualitative Bezeichnungen, keine Prognosen.",
+    "b3.h": "EU-CRMA und EV-Lieferketten: Kurzfassung der Masterarbeit",
+    "b3.lead": "Wie sechs OEMs ihre Lieferketten für kritische Rohstoffe anpassen und welche Maßnahmen durch Umsetzungsnachweise gestützt sind.",
+    "b3.th": "Synthese der fünf Strategietypen",
+    "b3.h1": "Strategie",
+    "b3.h2": "Reife",
+    "b3.h3": "Evidenzstärke",
+    "b3.h4": "Zentrale Beispiele",
+    "b3.1s": "Technologische Substitution",
+    "b3.1m": "Umgesetzt (BMW, Tesla); angekündigt (Toyota)",
+    "b3.1e": "Stark",
+    "b3.1x": "BMW-Motor ohne Seltene Erden, Tesla LFP, Toyota bipolare LFP",
+    "b3.2s": "Lokalisierte Zellproduktion",
+    "b3.2m": "Umgesetzt (AESC, PowerCo); storniert (Northvolt)",
+    "b3.2e": "Mittel auf Zellebene; schwach vorgelagert",
+    "b3.2x": "Renault AESC, VW PowerCo, Stornierung BMW–Northvolt",
+    "b3.3s": "Interne Verarbeitung",
+    "b3.3m": "Hochlauf (Tesla); nur Partnerschaft auf Ebene des verbundenen Unternehmens (Toyota)",
+    "b3.3e": "Mittel (Tesla); schwach (Toyota)",
+    "b3.3x": "Tesla-Raffinerie in Texas, Toyota Tsusho",
+    "b3.4s": "Abnahmeverträge und Beteiligungen",
+    "b3.4m": "Überwiegend vertraglich zugesagt; mehrere verzögert",
+    "b3.4e": "Schwach: keine Lieferungen belegt",
+    "b3.4x": "Verzögerungen VW/Stellantis–Vulcan, Renault–Managem, Tesla–Piedmont",
+    "b3.5s": "Kreislaufwirtschaft",
+    "b3.5m": "Pilot- oder Sammelphase; ein Projekt storniert",
+    "b3.5e": "Schwach: keine wiederkehrende Versorgung mit Rezyklat belegt",
+    "b3.5x": "VW-Pilot Salzgitter, Toyota–Redwood, Stornierung Stellantis–Orano",
+    "b3.kh": "Kernaussage",
+    "b3.k": "Umgesetzte Konstruktionsänderungen und laufende lokale Zellversorgung lieferten die stärksten Belege für kurzfristige Resilienz, begrenzt auf den jeweils veränderten Rohstoff oder die veränderte Stufe. Abnahmeverträge und Recycling blieben verzögert oder im großen Maßstab unbewiesen.",
+    "b3.src": "Grundlage: öffentliche Dokumente, Januar 2020 bis August 2026. Nur erwarteter Beitrag: Keine Initiative wurde während einer Störung beobachtet.",
+    "high.h": "Weitere Erfolge",
+    "h1.tag": "3. Platz",
+    "h1.t": "Lösung einer realen Fallstudie zur Optimierung der Lieferkette.",
+    "h2.tag": "DEI-Strategie · Berlin",
+    "h2.t": "Analyse der finanziellen und organisatorischen Wirkung von DEI-Initiativen mit strategischen Empfehlungen zum Talentmanagement.",
+    "exp.h": "Erfahrung und Ausbildung",
+    "exp.work": "Berufserfahrung",
+    "exp.edu": "Ausbildung",
+    "e1.h": "Studentischer Projektberater",
+    "e1.o": "HWR Berlin · Kundenprojekte für Iberdrola Deutschland und Universal Music Group",
+    "e.cil": "Coal India Limited · Bokaro, Indien",
+    "e2.h": "Deputy Manager, Betrieb",
+    "e2.b1": "Planung für vier Explorationsprojekte neu gestaltet.",
+    "e2.b2": "Bereichsübergreifende Initiative aus Betrieb, Technik und Planung zur höheren Auslastung schwerer Maschinen geleitet.",
+    "e2.b3": "Kosten-Nutzen-Modell entwickelt, das den Abbauplan mit Gewinn und Maschinenlebensdauer verknüpft; die Geschäftsleitung übernahm die geänderte Abbaureihenfolge.",
+    "e2.b4": "Vierköpfiges Team bei der Bewertung eines neuen geologischen Reservegebiets geleitet.",
+    "e3.h": "Assistant Manager, Risiko, Sicherheit und Nachhaltigkeit",
+    "e3.b1": "Dreiköpfiges Team zur datenbasierten Analyse von Blitzschlaggefahren geleitet: Unfälle mit Schwerfahrzeugen −20 %, Ausfallzeiten −7 %.",
+    "e3.b2": "8 leitende Fachkräfte in jährlichen Sicherheitsaudits geführt und 24 Notfallübungen durchgeführt: Reaktionszeit um 20 % und Reaktionsquote um 38 % verbessert.",
+    "e3.b3": "AQI um 19 % gesenkt und Flotteneffizienz um 23 % gesteigert.",
+    "e3.b4": "Quartalsweise Gespräche mit Gewerkschaften und Behörden moderiert.",
+    "ed1.o": "Berlin Professional School – HWR · Note 1,6",
+    "ed2.h": "M.Sc. Geologie",
+    "ed2.o": "Indian Institute of Technology Kharagpur · Note 8,2/10 · All India Rank 32 in der Aufnahmeprüfung IIT JAM",
+    "ed3.h": "Bachelor in Geologie",
+    "ed3.o": "University of Delhi · Note 77,2/100",
+    "sk.h": "Werkzeuge und Sprachen",
+    "sk.tools": "Werkzeuge",
+    "sk.excel": "MS Excel (fortgeschritten)",
+    "sk.ai": "KI-Werkzeuge (Claude, ChatGPT Codex, Lovable)",
+    "sk.langs": "Sprachen",
+    "lg.en": "Englisch",
+    "lg.en.l": "C1, IELTS-zertifiziert",
+    "lg.de": "Deutsch",
+    "lg.hi.l": "Muttersprache",
+    "ct.h": "Kontakt",
+    "ct.p": "Wohnhaft in Berlin.",
+    "ct.email": "E-Mail",
+    "ct.phone": "Telefon",
+    "ct.copy": "Kopieren",
+    "ct.li": "Profil ansehen",
+    "imp.body":
+      "<h3>Angaben gemäß § 5 DDG</h3>" +
+      "<p>Sushant Kumar<br><span class='todo'>[Straße und Hausnummer]</span><br><span class='todo'>[PLZ]</span> Berlin<br>Deutschland</p>" +
+      "<h3>Kontakt</h3><p>Telefon: +49 172 7330795<br>E-Mail: sushant1857@gmail.com</p>" +
+      "<h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3><p>Sushant Kumar, Anschrift wie oben.</p>",
+    "ds.body":
+      "<h3>1. Verantwortlicher</h3>" +
+      "<p>Sushant Kumar, <span class='todo'>[Straße und Hausnummer, PLZ]</span> Berlin, Deutschland. E-Mail: sushant1857@gmail.com</p>" +
+      "<h3>2. Hosting und Server-Logfiles</h3>" +
+      "<p>Diese Website wird bei <span class='todo'>[Hosting-Anbieter, Anschrift]</span> gehostet. Beim Besuch verarbeitet der Anbieter technisch erforderliche Daten wie IP-Adresse, Datum und Uhrzeit, abgerufene Datei, Browsertyp und Betriebssystem. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (sicherer und zuverlässiger Betrieb). Speicherdauer und etwaige Übermittlung außerhalb der EU/des EWR: <span class='todo'>[aus den Auftragsverarbeitungsbedingungen des Anbieters ergänzen]</span>.</p>" +
+      "<h3>3. Cookies, Analyse und lokaler Speicher</h3>" +
+      "<p>Diese Website setzt keine Cookies, nutzt keine Analyse- oder Tracking-Dienste und lädt keine externen Schriften oder Skripte. Wenn Sie die Sprache wechseln, wird Ihre Auswahl im lokalen Speicher Ihres Browsers gespeichert (§ 25 Abs. 2 Nr. 2 TDDDG). Sie wird nicht an uns übertragen und kann in den Browsereinstellungen gelöscht werden.</p>" +
+      "<h3>4. Kontakt per E-Mail oder Telefon</h3>" +
+      "<p>Wenn Sie Kontakt aufnehmen, werden Ihre Angaben nur zur Bearbeitung Ihrer Anfrage verarbeitet (Art. 6 Abs. 1 lit. b oder f DSGVO) und gelöscht, sobald sie nicht mehr erforderlich sind, sofern keine gesetzliche Aufbewahrungspflicht besteht.</p>" +
+      "<h3>5. Externe Links</h3>" +
+      "<p>Die Links zu LinkedIn und zur Agri-PV-Anwendung führen zu anderen Websites mit eigenen Datenschutzerklärungen. Daten werden erst beim Aufruf des Links dorthin übertragen.</p>" +
+      "<h3>6. Ihre Rechte</h3>" +
+      "<p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Außerdem können Sie sich bei einer Aufsichtsbehörde beschweren, zum Beispiel bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit, Alt-Moabit 59–61, 10555 Berlin.</p>"
+  };
+
+  var META = {
+    en: document.querySelector('meta[name="description"]').content,
+    de: "Sushant Kumar, Berlin. Energiewende, Industriebetrieb und Supply-Chain-Strategie. MBA (HWR Berlin), M.Sc. Geologie (IIT Kharagpur)."
+  };
+  var textNodes = document.querySelectorAll("[data-i18n]");
+  var ariaNodes = document.querySelectorAll("[data-i18n-aria]");
+  textNodes.forEach(function (el) { el._en = el.innerHTML; });
+  ariaNodes.forEach(function (el) { el._en = el.getAttribute("aria-label"); });
+
+  var current = "en";
+  function setLang(lang) {
+    current = lang === "de" ? "de" : "en";
+    textNodes.forEach(function (el) {
+      var de = DE[el.getAttribute("data-i18n")];
+      el.innerHTML = current === "de" && de !== undefined ? de : el._en;
+    });
+    ariaNodes.forEach(function (el) {
+      var de = DE[el.getAttribute("data-i18n-aria")];
+      el.setAttribute("aria-label", current === "de" && de !== undefined ? de : el._en);
+    });
+    document.documentElement.lang = current;
+    document.querySelector('meta[name="description"]').content = META[current];
+    document.querySelectorAll("[data-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === current));
+    });
+  }
+
+  var stored = null;
+  try { stored = localStorage.getItem("lang"); } catch (e) {}
+  var fromUrl = new URLSearchParams(location.search).get("lang");
+  setLang(fromUrl || stored || "en");
+
+  document.querySelectorAll("[data-lang]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      setLang(b.getAttribute("data-lang"));
+      try { localStorage.setItem("lang", current); } catch (e) {}
+    });
+  });
+
+  // Mobile menu
+  var menuBtn = document.querySelector(".menu-btn");
+  var nav = document.getElementById("mainnav");
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+  }
+  menuBtn.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
+  nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("click", function (e) { if (!e.target.closest("header.top")) setMenu(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
+  });
+
+  // Highlight the section in view
+  var links = Array.prototype.slice.call(nav.querySelectorAll("a"));
+  function spy() {
+    var line = window.scrollY + window.innerHeight * 0.3;
+    var active = links[0];
+    links.forEach(function (a) {
+      var s = document.querySelector(a.getAttribute("href"));
+      if (s.getBoundingClientRect().top + window.scrollY <= line) active = a;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) active = links[links.length - 1];
+    links.forEach(function (a) {
+      if (a === active) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  window.addEventListener("resize", spy);
+  spy();
+
+  // Legal dialogs, reachable as #impressum and #datenschutz
+  function openDialog(id) {
+    var d = document.getElementById(id);
+    if (!d || d.tagName !== "DIALOG" || d.open) return;
+    d.showModal();
+    d.scrollTop = 0;
+  }
+  document.querySelectorAll("[data-dialog]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      openDialog(a.getAttribute("data-dialog"));
+    });
+  });
+  document.querySelectorAll("dialog").forEach(function (d) {
+    d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+    d.addEventListener("close", function () {
+      if (location.hash === "#" + d.id) history.replaceState(null, "", location.pathname + location.search);
+    });
+  });
+  function fromHash() { openDialog(location.hash.slice(1)); }
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+
+  // Copy buttons
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      function done(ok) {
+        b.textContent = ok ? (current === "de" ? "Kopiert" : "Copied") : (current === "de" ? "Bitte manuell kopieren" : "Select and copy manually");
+        setTimeout(function () { b.textContent = current === "de" ? DE["ct.copy"] : b._en; }, 1800);
+      }
+      if (!navigator.clipboard) { done(false); return; }
+      navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function () { done(true); }, function () { done(false); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
